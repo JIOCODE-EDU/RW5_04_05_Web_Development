@@ -71,30 +71,26 @@ export default function Home() {
   }
 
   async function handleDelete(id: string) {
-    setLoadError("");
-    try {
-      const response = await fetch(`/api/students/${encodeURIComponent(id)}`, {
-        method: "DELETE",
-      });
-      const result: unknown = await response.json();
 
+    setLoadError("");
+
+    try{
+
+      const response = await fetch(`/api/students/${encodeURIComponent(id)}`, { method: "DELETE" });
+  
+      const result: unknown = await response.json();
+  
       if (!response.ok) {
-        const message =
-          typeof result === "object" &&
-          result !== null &&
-          "error" in result &&
-          typeof result.error === "string"
-            ? result.error
-            : "Could not delete the student.";
+        const message = typeof result === "object" && result !== null && "error" in result ? (result as { error: string }).error : "Could not delete student.";
         throw new Error(message);
       }
-
-      setStudents((current) => current.filter((student) => student.id !== id));
-    } catch (error) {
+     setStudents((current) => current.filter((student) => student.id !== id));
+    }catch(error){
       setLoadError(
-        error instanceof Error ? error.message : "Could not delete the student.",
+        error instanceof Error ? error.message : "Could not delete student.",
       );
     }
+
   }
 
   return (
